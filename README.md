@@ -137,7 +137,7 @@ npm test
   ✔ cannot get a user when it does not exist
 ```
 
-### 🏗️ TDD Workflow Demonstrated
+###  TDD Workflow Demonstrated
 
 **Red-Green-Refactor Cycle:**
 
@@ -145,13 +145,13 @@ npm test
 2. **🟢 Green**: Implemented minimal code to make tests pass
 3. **🔄 Refactor**: Improved code quality while keeping tests green
 
-### 📊 Test Coverage Analysis
+###  Test Coverage Analysis
 
 - **Unit Tests**: 4/11 tests (36%) - Controller logic testing
 - **Integration Tests**: 4/11 tests (36%) - API endpoint testing  
 - **Configuration Tests**: 3/11 tests (28%) - Setup and database connectivity
 
-### 🚀 API Endpoints
+###  API Endpoints
 
 **POST /user** - Create new user
 ```bash
