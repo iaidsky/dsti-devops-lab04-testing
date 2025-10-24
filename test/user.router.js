@@ -59,7 +59,52 @@ describe('User REST API', () => {
     })
   })
 
-  // describe('GET /user', ()=> {
-  //   // TODO Create test for the get method
-  // })
+  describe('GET /user', () => {
+
+    it('successfully get user', (done) => {
+      const user = {
+        username: 'sergkudinov',
+        firstname: 'Sergei',
+        lastname: 'Kudinov'
+      }
+      // First create a user
+      chai.request(app)
+        .post('/user')
+        .send(user)
+        .then((res) => {
+          chai.expect(res).to.have.status(201)
+          // Then get the user
+          chai.request(app)
+            .get(`/user/${user.username}`)
+            .then((res) => {
+              chai.expect(res).to.have.status(200)
+              chai.expect(res).to.be.json
+              chai.expect(res.body.firstname).to.equal('Sergei')
+              chai.expect(res.body.lastname).to.equal('Kudinov')
+              done()
+            })
+            .catch((err) => {
+              throw err
+            })
+        })
+        .catch((err) => {
+          throw err
+        })
+    })
+
+    it('cannot get a user when it does not exist', (done) => {
+      chai.request(app)
+        .get('/user/nonexistentuser')
+        .then((res) => {
+          chai.expect(res).to.have.status(404)
+          chai.expect(res).to.be.json
+          chai.expect(res.body.error).to.equal('User not found')
+          done()
+        })
+        .catch((err) => {
+          throw err
+        })
+    })
+
+  })
 })
